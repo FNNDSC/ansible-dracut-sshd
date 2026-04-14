@@ -1,0 +1,5 @@
+---
+- name: Setup dracut-sshd
+  when: dracut_sshd_enabled
+  ansible.builtin.include_tasks:
+    file: dracut-sshd.yml

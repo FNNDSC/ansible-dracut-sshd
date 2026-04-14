@@ -1,0 +1,23 @@
+---
+dracut_sshd_enabled: "{{ 'rd.luks.uuid' in ansible_cmdline }}"
+
+dracut_sshd_packages:
+  - dracut-sshd
+  - dracut-network
+  - systemd-networkd
+
+dracut_sshd_networkd_configure: true
+dracut_sshd_networkd_config_file: /etc/systemd/network/20-wired.network
+dracut_sshd_networkd_config_content: |
+  [Match]
+  Name=e*
+
+  [Network]
+  DHCP=ipv4
+
+dracut_sshd_conf_d_file: /etc/dracut.conf.d/90-networkd.conf
+dracut_sshd_conf_d_content: |
+  install_items+=" {{ dracut_sshd_networkd_config_file }} "
+  add_dracutmodules+=" systemd-networkd "
+
+dracut_sshd_command: [dracut, --force]

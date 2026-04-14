@@ -1,0 +1,5 @@
+---
+- name: Rebuild initrd
+  ansible.builtin.command:
+    argv: "{{ dracut_sshd_command }}"
+  changed_when: true

@@ -1,0 +1,33 @@
+---
+- name: Check platform
+  ansible.builtin.assert:
+    that:
+      - ansible_distribution == 'AlmaLinux'
+      - ansible_distribution_version is version('10.1', '>=')
+    fail_msg: Only AlmaLinux version 10 is supported.
+
+- name: Install EPEL
+  ansible.builtin.dnf:
+    name: epel-release
+    state: present
+
+- name: Install dracut-sshd related packages
+  ansible.builtin.dnf:
+    name: "{{ dracut_sshd_packages }}"
+    state: present
+  notify: "Rebuild initrd"
+
+- name: Configure systemd-networkd
+  when: dracut_sshd_networkd_configure
+  ansible.builtin.copy:
+    dest: "{{ dracut_sshd_networkd_config_file }}"
+    mode: "644"
+    content: "{{ dracut_sshd_networkd_config_content }}"
+  notify: "Rebuild initrd"
+
+- name: Configure dracut to include systemd-networkd
+  ansible.builtin.copy:
+    dest: "{{ dracut_sshd_conf_d_file }}"
+    mode: "644"
+    content: "{{ dracut_sshd_conf_d_content }}"
+  notify: "Rebuild initrd"

@@ -1,0 +1,25 @@
+---
+galaxy_info:
+  role_name: dracut_sshd
+  namespace: fnndsc
+  description: Setup dracut-sshd
+
+  author: Jennings Zhang
+  company: FNNDSC @ Boston Children's Hospital
+  license: MIT
+
+  min_ansible_version: "2.9"
+
+  platforms:
+    - name: AlmaLinux
+      versions:
+        - "10"
+
+  galaxy_tags:
+    - dracut
+    - luks
+    - encryption
+    - security
+    - initrd
+
+dependencies: []
